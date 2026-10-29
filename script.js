@@ -1,0 +1,89 @@
+const products = [
+  {
+    name: "Perfumes",
+    origin: "A WORLD OF FRAGRANCE",
+    description: "Distinctive scents and thoughtful formulations, selected for brands and buyers seeking something memorable.",
+    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1100&q=85",
+    alt: "Elegant perfume bottle in warm natural light",
+  },
+  {
+    name: "Coffee",
+    origin: "GROWN WITH PURPOSE",
+    description: "A considered selection of coffees, connecting quality-focused producers with curious markets around the world.",
+    image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
+    alt: "Freshly brewed coffee served in a ceramic cup",
+  },
+];
+
+const productGrid = document.querySelector("#product-grid");
+
+for (const product of products) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+
+  const imageWrap = document.createElement("div");
+  imageWrap.className = "product-image-wrap";
+  const image = document.createElement("img");
+  image.className = "product-image";
+  image.src = product.image;
+  image.alt = product.alt;
+  image.loading = "lazy";
+  const badge = document.createElement("span");
+  badge.className = "product-badge";
+  badge.textContent = product.origin;
+  imageWrap.append(image, badge);
+
+  const detail = document.createElement("div");
+  detail.className = "product-detail";
+  const copy = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = product.name;
+  const description = document.createElement("p");
+  description.textContent = product.description;
+  copy.append(title, description);
+  const arrow = document.createElement("span");
+  arrow.className = "product-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+  detail.append(copy, arrow);
+
+  card.append(imageWrap, detail);
+  productGrid.append(card);
+}
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
+
+menuToggle.addEventListener("click", () => {
+  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  navigation.classList.toggle("open", !isExpanded);
+});
+
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("open");
+  }
+});
+
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+const inquiryForm = document.querySelector("#inquiry-form");
+const formFeedback = document.querySelector("#form-feedback");
+
+inquiryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formFeedback.classList.remove("error");
+
+  if (!inquiryForm.reportValidity()) {
+    formFeedback.textContent = "Please check the highlighted fields and try again.";
+    formFeedback.classList.add("visible", "error");
+    return;
+  }
+
+  formFeedback.textContent =
+    "Thank you for your interest. This demo does not transmit or store your information.";
+  formFeedback.classList.add("visible");
+  inquiryForm.reset();
+});
