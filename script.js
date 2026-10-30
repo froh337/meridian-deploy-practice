@@ -3,8 +3,8 @@ const products = [
     name: "Perfumes",
     origin: "A WORLD OF FRAGRANCE",
     description: "Distinctive scents and thoughtful formulations, selected for brands and buyers seeking something memorable.",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1100&q=85",
-    alt: "Elegant perfume bottle in warm natural light",
+    image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85",
+    alt: "Unbranded amber fragrance bottle in warm natural light",
   },
   {
     name: "Coffee",
