@@ -2,14 +2,14 @@ const products = [
   {
     name: "Perfumes",
     origin: "A WORLD OF FRAGRANCE",
-    description: "Distinctive scents and thoughtful formulations, selected for brands and buyers seeking something memorable.",
+    description: "Explore fragrance sourcing opportunities and potential supplier partnerships aligned with evolving buyer needs across retail, hospitality, and private-label markets.",
     image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85",
     alt: "Unbranded amber fragrance bottle in warm natural light",
   },
   {
     name: "Coffee",
     origin: "GROWN WITH PURPOSE",
-    description: "A considered selection of coffees, connecting quality-focused producers with curious markets around the world.",
+    description: "Explore coffee sourcing opportunities and potential producer partnerships that align with buyer needs across specialty retail, food service, and international markets.",
     image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
     alt: "Freshly brewed coffee served in a ceramic cup",
   },
