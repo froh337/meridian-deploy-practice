@@ -192,39 +192,45 @@
               <span>New market, new product, new partnership?<br /><strong>We’re all ears.</strong></span>
             </div>
           </div>
-          <form class="inquiry-form" id="inquiry-form">
+          <form class="inquiry-form" id="inquiry-form" novalidate>
             <div class="form-row">
               <label>
                 Company Name <span aria-hidden="true">*</span>
-                <input type="text" name="company" autocomplete="organization" placeholder="Company name" required minlength="2" />
+                <input type="text" name="company" autocomplete="organization" placeholder="Company name" required minlength="2" aria-invalid="false" aria-describedby="company-error" />
+                <span class="field-error" id="company-error" aria-live="polite"></span>
               </label>
               <label>
                 Contact Person <span aria-hidden="true">*</span>
-                <input type="text" name="contact" autocomplete="name" placeholder="Jane Smith" required minlength="2" />
+                <input type="text" name="contact" autocomplete="name" placeholder="Jane Smith" required minlength="2" aria-invalid="false" aria-describedby="contact-error" />
+                <span class="field-error" id="contact-error" aria-live="polite"></span>
               </label>
             </div>
             <div class="form-row">
               <label>
                 Business Email <span aria-hidden="true">*</span>
-                <input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required />
+                <input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required aria-invalid="false" aria-describedby="email-error" />
+                <span class="field-error" id="email-error" aria-live="polite"></span>
               </label>
               <label>
                 Country <span aria-hidden="true">*</span>
-                <input type="text" name="country" autocomplete="country-name" placeholder="e.g. Singapore" required />
+                <input type="text" name="country" autocomplete="country-name" placeholder="e.g. Singapore" required aria-invalid="false" aria-describedby="country-error" />
+                <span class="field-error" id="country-error" aria-live="polite"></span>
               </label>
             </div>
             <label>
               Product of Interest <span aria-hidden="true">*</span>
-              <select name="product" required>
+              <select name="product" required aria-invalid="false" aria-describedby="product-error">
                 <option value="" disabled selected>Select a product</option>
                 <option value="Perfumes">Perfumes</option>
                 <option value="Coffee">Coffee</option>
                 <option value="Other">Other</option>
               </select>
+              <span class="field-error" id="product-error" aria-live="polite"></span>
             </label>
             <label>
               Inquiry Details <span aria-hidden="true">*</span>
-              <textarea name="message" rows="4" placeholder="Share a little about what you’re looking for..." required minlength="10"></textarea>
+              <textarea name="message" rows="4" placeholder="Share a little about what you’re looking for..." required minlength="10" aria-invalid="false" aria-describedby="message-error"></textarea>
+              <span class="field-error" id="message-error" aria-live="polite"></span>
             </label>
             <div class="form-submit-row">
               <button class="button button-accent" type="submit">Check inquiry details <span aria-hidden="true">↗</span></button>

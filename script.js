@@ -78,20 +78,67 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
 const productSelect = inquiryForm.elements.namedItem("product");
+const inquiryFields = [...inquiryForm.querySelectorAll("input, select, textarea")];
+const inquiryFieldLabels = {
+  company: "company name",
+  contact: "contact person",
+  email: "business email",
+  country: "country",
+  product: "product of interest",
+  message: "inquiry details",
+};
+let validationAttempted = false;
+
+function validateInquiryField(field) {
+  const error = document.querySelector(`#${field.getAttribute("aria-describedby")}`);
+  const value = field.value.trim();
+  let message = "";
+
+  if (!value) {
+    message =
+      field.name === "product"
+        ? "Please select a product of interest."
+        : `Please enter your ${inquiryFieldLabels[field.name]}.`;
+  } else if (field.validity.typeMismatch) {
+    message = "Please enter a valid business email address.";
+  } else if (field.validity.tooShort) {
+    message = `Please enter at least ${field.minLength} characters.`;
+  }
+
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  error.textContent = message;
+  return !message;
+}
+
+for (const field of inquiryFields) {
+  const revalidateIfNeeded = () => {
+    if (validationAttempted || field.getAttribute("aria-invalid") === "true") {
+      validateInquiryField(field);
+    }
+  };
+  field.addEventListener("input", revalidateIfNeeded);
+  field.addEventListener("change", revalidateIfNeeded);
+}
 
 productGrid.addEventListener("click", (event) => {
   const inquiryLink = event.target.closest("[data-product]");
   if (inquiryLink) {
     productSelect.value = inquiryLink.dataset.product;
+    if (validationAttempted || productSelect.getAttribute("aria-invalid") === "true") {
+      validateInquiryField(productSelect);
+    }
   }
 });
 
 inquiryForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  validationAttempted = true;
+  const isValid = inquiryFields.map(validateInquiryField).every(Boolean);
 
-  if (!inquiryForm.reportValidity()) {
-    formFeedback.textContent = "Please check the highlighted fields and try again.";
+  if (!isValid) {
+    formFeedback.textContent = "Please correct the highlighted fields.";
     formFeedback.classList.add("visible", "error");
+    inquiryForm.querySelector('[aria-invalid="true"]').focus();
     return;
   }
 
