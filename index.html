@@ -195,46 +195,40 @@
           <form class="inquiry-form" id="inquiry-form">
             <div class="form-row">
               <label>
-                Your name <span>*</span>
-                <input type="text" name="name" autocomplete="name" placeholder="Jane Smith" required minlength="2" />
+                Company Name <span aria-hidden="true">*</span>
+                <input type="text" name="company" autocomplete="organization" placeholder="Company name" required minlength="2" />
               </label>
               <label>
-                Company
-                <input type="text" name="company" autocomplete="organization" placeholder="Company name" />
+                Contact Person <span aria-hidden="true">*</span>
+                <input type="text" name="contact" autocomplete="name" placeholder="Jane Smith" required minlength="2" />
               </label>
             </div>
             <div class="form-row">
               <label>
-                Business email <span>*</span>
+                Business Email <span aria-hidden="true">*</span>
                 <input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required />
               </label>
               <label>
-                Country / Region <span>*</span>
+                Country <span aria-hidden="true">*</span>
                 <input type="text" name="country" autocomplete="country-name" placeholder="e.g. Singapore" required />
               </label>
             </div>
-            <div class="form-row">
-              <label>
-                Product of interest <span>*</span>
-                <select name="product" required>
-                  <option value="" disabled selected>Select a product</option>
-                  <option value="Perfumes">Perfumes</option>
-                  <option value="Coffee">Coffee</option>
-                  <option value="Other">Other / New category</option>
-                </select>
-              </label>
-              <label>
-                Estimated quantity
-                <input type="text" name="quantity" placeholder="e.g. 500 units / month" />
-              </label>
-            </div>
             <label>
-              Tell us about your inquiry <span>*</span>
+              Product of Interest <span aria-hidden="true">*</span>
+              <select name="product" required>
+                <option value="" disabled selected>Select a product</option>
+                <option value="Perfumes">Perfumes</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Inquiry Details <span aria-hidden="true">*</span>
               <textarea name="message" rows="4" placeholder="Share a little about what you’re looking for..." required minlength="10"></textarea>
             </label>
             <div class="form-submit-row">
-              <button class="button button-accent" type="submit">Send an inquiry <span aria-hidden="true">↗</span></button>
-              <span class="privacy-note">Your details stay in this browser.<br />This demo does not send or store information.</span>
+              <button class="button button-accent" type="submit">Check inquiry details <span aria-hidden="true">↗</span></button>
+              <span class="privacy-note">Demo only — your details are not sent or stored.</span>
             </div>
             <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
           </form>

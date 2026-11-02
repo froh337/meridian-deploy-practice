@@ -41,11 +41,17 @@ for (const product of products) {
   const description = document.createElement("p");
   description.textContent = product.description;
   copy.append(title, description);
+  const inquiryLink = document.createElement("a");
+  inquiryLink.className = "product-inquiry-link";
+  inquiryLink.href = "#inquiry";
+  inquiryLink.dataset.product = product.name;
+  inquiryLink.setAttribute("aria-label", `Inquire about ${product.name}`);
+  inquiryLink.textContent = "Make an inquiry";
   const arrow = document.createElement("span");
-  arrow.className = "product-arrow";
   arrow.setAttribute("aria-hidden", "true");
   arrow.textContent = "↗";
-  detail.append(copy, arrow);
+  inquiryLink.append(" ", arrow);
+  detail.append(copy, inquiryLink);
 
   card.append(imageWrap, detail);
   productGrid.append(card);
@@ -71,10 +77,17 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
+const productSelect = inquiryForm.elements.namedItem("product");
+
+productGrid.addEventListener("click", (event) => {
+  const inquiryLink = event.target.closest("[data-product]");
+  if (inquiryLink) {
+    productSelect.value = inquiryLink.dataset.product;
+  }
+});
 
 inquiryForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  formFeedback.classList.remove("error");
 
   if (!inquiryForm.reportValidity()) {
     formFeedback.textContent = "Please check the highlighted fields and try again.";
@@ -83,7 +96,7 @@ inquiryForm.addEventListener("submit", (event) => {
   }
 
   formFeedback.textContent =
-    "Thank you for your interest. This demo does not transmit or store your information.";
+    "Your details pass the required-field checks, but this demo is not connected and nothing was sent.";
   formFeedback.classList.add("visible");
-  inquiryForm.reset();
+  formFeedback.classList.remove("error");
 });
