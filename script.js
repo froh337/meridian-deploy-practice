@@ -78,7 +78,7 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
 const productSelect = inquiryForm.elements.namedItem("product");
-const inquiryFields = [...inquiryForm.querySelectorAll("input, select, textarea")];
+const inquiryFields = [...inquiryForm.querySelectorAll("input:not([name='website']), select, textarea")];
 const inquiryFieldLabels = {
   company: "company name",
   contact: "contact person",
@@ -130,7 +130,7 @@ productGrid.addEventListener("click", (event) => {
   }
 });
 
-inquiryForm.addEventListener("submit", (event) => {
+inquiryForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   validationAttempted = true;
   const isValid = inquiryFields.map(validateInquiryField).every(Boolean);
@@ -142,8 +142,47 @@ inquiryForm.addEventListener("submit", (event) => {
     return;
   }
 
-  formFeedback.textContent =
-    "Your details pass the required-field checks, but this demo is not connected and nothing was sent.";
+  const submitButton = inquiryForm.querySelector('button[type="submit"]');
+  const inquiry = Object.fromEntries(
+    inquiryFields.map((field) => [field.name, field.value.trim()]),
+  );
+  submitButton.disabled = true;
+  inquiryForm.setAttribute("aria-busy", "true");
+  formFeedback.textContent = "Sending your inquiry...";
   formFeedback.classList.add("visible");
   formFeedback.classList.remove("error");
+
+  try {
+    const response = await fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...inquiry,
+        website: inquiryForm.elements.namedItem("website").value,
+      }),
+    });
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok || result?.success !== true) {
+      formFeedback.textContent =
+        response.status === 400
+          ? "Please check your inquiry details and try again."
+          : "We couldn't send your inquiry right now. Please try again later.";
+      formFeedback.classList.add("error");
+      return;
+    }
+
+    formFeedback.textContent = "Your inquiry was sent successfully. We’ll be in touch soon.";
+    inquiryForm.reset();
+    validationAttempted = false;
+    for (const field of inquiryFields) {
+      field.setAttribute("aria-invalid", "false");
+    }
+  } catch {
+    formFeedback.textContent = "We couldn't send your inquiry right now. Please check your connection and try again.";
+    formFeedback.classList.add("error");
+  } finally {
+    submitButton.disabled = false;
+    inquiryForm.removeAttribute("aria-busy");
+  }
 });
