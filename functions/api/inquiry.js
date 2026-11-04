@@ -8,7 +8,7 @@ const MAX_LENGTHS = {
 };
 const ALLOWED_PRODUCTS = new Set(["Perfumes", "Coffee", "Other"]);
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
-const FROM_ADDRESS = "MERIDIAN TRADE <inquiry@send.trevista.kr>";
+const FROM_ADDRESS = "MERIDIAN TRADE <inquiry@send.meridian-world.net>";
 
 function jsonResponse(status, body) {
   return new Response(JSON.stringify(body), {
