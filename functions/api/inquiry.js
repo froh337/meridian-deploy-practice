@@ -8,7 +8,7 @@ const MAX_LENGTHS = {
 };
 const ALLOWED_PRODUCTS = new Set(["Perfumes", "Coffee", "Other"]);
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
-const FROM_ADDRESS = "MERIDIAN TRADE <inquiry@send.meridian-world.net>";
+const FROM_ADDRESS = "MERIDIAN WORLD <inquiry@send.meridian-world.net>";
 
 function jsonResponse(status, body) {
   return new Response(JSON.stringify(body), {
@@ -140,7 +140,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const text = [
-    "A new business inquiry was submitted through the Meridian Trade website.",
+    "A new business inquiry was submitted through the Meridian World website.",
     "",
     `Company: ${inquiry.company}`,
     `Contact person: ${inquiry.contact}`,
@@ -164,7 +164,7 @@ export async function onRequestPost({ request, env }) {
         from: FROM_ADDRESS,
         to: [recipient],
         reply_to: inquiry.email,
-        subject: "New business inquiry - Meridian Trade",
+        subject: "New business inquiry - Meridian World",
         text,
       }),
     });
