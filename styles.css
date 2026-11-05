@@ -195,7 +195,9 @@ h1 span, h2 em { color: var(--orange); font-family: var(--serif); font-weight: 4
 }
 
 @media (max-width: 680px) {
-  html { scroll-padding-top: 70px; }
+  html { scroll-padding-top: 0; }
+  .section-label { scroll-margin-top: 20px; }
+  .approach-visual { scroll-margin-top: 20px; }
   .section-wrap { width: calc(100% - 40px); }
   .site-header { height: 70px; padding-inline: 20px; }
   .brand-name { font-size: 11px; }

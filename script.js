@@ -67,10 +67,47 @@ menuToggle.addEventListener("click", () => {
 });
 
 navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    menuToggle.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("open");
+  const link = event.target.closest("a");
+
+  if (!link) {
+    return;
   }
+
+  if (
+    window.matchMedia("(max-width: 680px)").matches &&
+    link.hash &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  ) {
+    const section = document.getElementById(link.hash.slice(1));
+    const target =
+      section?.id === "approach"
+        ? section.querySelector(".approach-visual")
+        : section?.querySelector(".section-label");
+
+    if (target) {
+      event.preventDefault();
+      if (window.location.hash !== link.hash) {
+        window.history.pushState(null, "", link.hash);
+      }
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  navigation.classList.remove("open");
+});
+
+const backToTop = document.querySelector(".back-top");
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (window.location.hash !== backToTop.hash) {
+    window.history.pushState(null, "", backToTop.hash);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
