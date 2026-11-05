@@ -73,14 +73,17 @@ navigation.addEventListener("click", (event) => {
     return;
   }
 
-  if (
-    window.matchMedia("(max-width: 680px)").matches &&
-    link.hash &&
+  const isPlainClick =
     event.button === 0 &&
     !event.metaKey &&
     !event.ctrlKey &&
     !event.shiftKey &&
-    !event.altKey
+    !event.altKey;
+
+  if (
+    window.matchMedia("(max-width: 680px)").matches &&
+    link.hash &&
+    isPlainClick
   ) {
     const section = document.getElementById(link.hash.slice(1));
     const target =
@@ -94,6 +97,23 @@ navigation.addEventListener("click", (event) => {
         window.history.pushState(null, "", link.hash);
       }
       target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  } else if (
+    window.matchMedia("(min-width: 681px)").matches &&
+    ["#about", "#products"].includes(link.hash) &&
+    isPlainClick
+  ) {
+    const target = document.getElementById(link.hash.slice(1));
+
+    if (target) {
+      event.preventDefault();
+      if (window.location.hash !== link.hash) {
+        window.history.pushState(null, "", link.hash);
+      }
+      window.scrollTo({
+        top: window.scrollY + target.getBoundingClientRect().top - 15,
+        behavior: "smooth",
+      });
     }
   }
 
