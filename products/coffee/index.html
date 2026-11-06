@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore illustrative coffee product formats from Meridian World."
+    />
+    <meta name="theme-color" content="#f5f3ed" />
+    <title>Coffee — Meridian World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/category.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/#home" aria-label="Meridian World home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-name">MERIDIAN<span>WORLD</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="/#home">Home</a>
+        <a class="nav-link" href="/#about">About Us</a>
+        <a class="nav-link active" href="/#products" aria-current="page">Products</a>
+        <a class="nav-link" href="/#approach">How We Work</a>
+        <a class="nav-link" href="/#partners">Business Partners</a>
+        <a class="nav-link" href="/#inquiry">Business Inquiry</a>
+        <a class="nav-link" href="/#contact">Contact Us</a>
+        <a class="nav-cta" href="/#inquiry">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="products-section category-products">
+        <div class="section-wrap">
+          <nav class="category-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/#home">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#products">Products</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Coffee</span>
+          </nav>
+          <div class="section-heading category-heading">
+            <div>
+              <div class="section-label light-label"><span>02</span> / PRODUCT CATEGORY</div>
+              <h1>Coffee</h1>
+            </div>
+            <p>
+              Explore coffee formats as a starting point for a business conversation. Specific
+              products and availability are confirmed through inquiry.
+            </p>
+          </div>
+          <p class="category-example-note">
+            Example product content only. No specific brand, origin, certification, or availability is implied.
+          </p>
+          <div class="product-grid category-grid">
+            <article class="product-card">
+              <div class="product-image-wrap">
+                <img
+                  class="product-image"
+                  src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+                  alt="Coffee served in a ceramic cup"
+                  loading="lazy"
+                />
+                <span class="product-badge">EXAMPLE PRODUCT</span>
+              </div>
+              <div class="product-detail">
+                <div>
+                  <h3>Coffee format example</h3>
+                  <p>An illustrative coffee product format. Brand, origin, grade, processing, and availability are not specified.</p>
+                </div>
+                <a class="product-inquiry-link category-inquiry-link" href="/?product=Coffee#inquiry">
+                  Ask about Coffee <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="products-footer">
+            <span>ILLUSTRATIVE EXAMPLE — DETAILS SUBJECT TO INQUIRY</span>
+            <a class="light-link" href="/#products">Back to all products <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-main section-wrap">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/#home" aria-label="Meridian World home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-name">MERIDIAN<span>WORLD</span></span>
+          </a>
+          <p>Connecting good people<br />and good products, everywhere.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="/#about">About Us</a>
+          <a href="/#products">Products</a>
+          <a href="/#inquiry">Business Inquiry</a>
+        </div>
+        <div class="footer-column">
+          <h3>Get in touch</h3>
+          <a href="mailto:hello@meridiantrade.example">hello@meridiantrade.example</a>
+          <a href="tel:+60355550182">+60 3 5555 0182</a>
+          <span>Kuala Lumpur, Malaysia</span>
+        </div>
+        <a class="back-top" href="/#home" aria-label="Back to Meridian World home">↑</a>
+      </div>
+      <div class="footer-bottom section-wrap">
+        <span>© <span id="current-year"></span> Meridian World Co. All rights reserved.</span>
+        <span>Built on trust. Open to the world.</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 const products = [
   {
     name: "Perfumes",
+    categoryUrl: "/products/perfumes/",
     origin: "A WORLD OF FRAGRANCE",
     description: "Explore fragrance sourcing opportunities and potential supplier partnerships aligned with evolving buyer needs across retail, hospitality, and private-label markets.",
     image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85",
@@ -8,6 +9,7 @@ const products = [
   },
   {
     name: "Coffee",
+    categoryUrl: "/products/coffee/",
     origin: "GROWN WITH PURPOSE",
     description: "Explore coffee sourcing opportunities and potential producer partnerships that align with buyer needs across specialty retail, food service, and international markets.",
     image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
@@ -40,7 +42,16 @@ for (const product of products) {
   title.textContent = product.name;
   const description = document.createElement("p");
   description.textContent = product.description;
-  copy.append(title, description);
+  const categoryLink = document.createElement("a");
+  categoryLink.className = "product-category-link";
+  categoryLink.href = product.categoryUrl;
+  categoryLink.setAttribute("aria-label", `Explore ${product.name}`);
+  categoryLink.textContent = "Explore category";
+  const categoryArrow = document.createElement("span");
+  categoryArrow.setAttribute("aria-hidden", "true");
+  categoryArrow.textContent = "↗";
+  categoryLink.append(" ", categoryArrow);
+  copy.append(title, description, categoryLink);
   const inquiryLink = document.createElement("a");
   inquiryLink.className = "product-inquiry-link";
   inquiryLink.href = "#inquiry";
@@ -135,6 +146,10 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
 const productSelect = inquiryForm.elements.namedItem("product");
+const requestedProduct = new URLSearchParams(window.location.search).get("product");
+if ([...productSelect.options].some((option) => option.value === requestedProduct)) {
+  productSelect.value = requestedProduct;
+}
 const inquiryFields = [...inquiryForm.querySelectorAll("input:not([name='website']), select, textarea")];
 const inquiryFieldLabels = {
   company: "company name",
