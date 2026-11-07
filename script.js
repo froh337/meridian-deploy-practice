@@ -1,21 +1,4 @@
-const products = [
-  {
-    name: "Perfumes",
-    categoryUrl: "/products/perfumes/",
-    origin: "A WORLD OF FRAGRANCE",
-    description: "Explore fragrance sourcing opportunities and potential supplier partnerships aligned with evolving buyer needs across retail, hospitality, and private-label markets.",
-    image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85",
-    alt: "Unbranded amber fragrance bottle in warm natural light",
-  },
-  {
-    name: "Coffee",
-    categoryUrl: "/products/coffee/",
-    origin: "GROWN WITH PURPOSE",
-    description: "Explore coffee sourcing opportunities and potential producer partnerships that align with buyer needs across specialty retail, food service, and international markets.",
-    image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
-    alt: "Freshly brewed coffee served in a ceramic cup",
-  },
-];
+const products = window.meridianProducts;
 
 const productGrid = document.querySelector("#product-grid");
 
@@ -28,24 +11,24 @@ for (const product of products) {
   const image = document.createElement("img");
   image.className = "product-image";
   image.src = product.image;
-  image.alt = product.alt;
+  image.alt = product.imageAlt;
   image.loading = "lazy";
   const badge = document.createElement("span");
   badge.className = "product-badge";
-  badge.textContent = product.origin;
+  badge.textContent = "EXAMPLE PRODUCT";
   imageWrap.append(image, badge);
 
   const detail = document.createElement("div");
   detail.className = "product-detail";
   const copy = document.createElement("div");
   const title = document.createElement("h3");
-  title.textContent = product.name;
+  title.textContent = product.category;
   const description = document.createElement("p");
   description.textContent = product.description;
   const categoryLink = document.createElement("a");
   categoryLink.className = "product-category-link";
   categoryLink.href = product.categoryUrl;
-  categoryLink.setAttribute("aria-label", `Explore ${product.name}`);
+  categoryLink.setAttribute("aria-label", `Explore ${product.category}`);
   categoryLink.textContent = "Explore category";
   const categoryArrow = document.createElement("span");
   categoryArrow.setAttribute("aria-hidden", "true");
@@ -55,8 +38,8 @@ for (const product of products) {
   const inquiryLink = document.createElement("a");
   inquiryLink.className = "product-inquiry-link";
   inquiryLink.href = "#inquiry";
-  inquiryLink.dataset.product = product.name;
-  inquiryLink.setAttribute("aria-label", `Inquire about ${product.name}`);
+  inquiryLink.dataset.product = product.category;
+  inquiryLink.setAttribute("aria-label", `Inquire about ${product.category}`);
   inquiryLink.textContent = "Make an inquiry";
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
@@ -146,10 +129,111 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
 const productSelect = inquiryForm.elements.namedItem("product");
-const requestedProduct = new URLSearchParams(window.location.search).get("product");
-if ([...productSelect.options].some((option) => option.value === requestedProduct)) {
-  productSelect.value = requestedProduct;
+const inquiryParameters = new URLSearchParams(window.location.search);
+const requestedCategory = inquiryParameters.get("product");
+if ([...productSelect.options].some((option) => option.value === requestedCategory)) {
+  productSelect.value = requestedCategory;
 }
+const requestedProductId = inquiryParameters.get("item");
+const selectedProduct = products.find(
+  (product) =>
+    product.id === requestedProductId && product.category === requestedCategory,
+);
+const messageField = inquiryForm.elements.namedItem("message");
+let automaticProductLine = "";
+let automaticProductLineStart = -1;
+let automaticProductLineIntact = false;
+let previousMessageValue = messageField.value;
+if (selectedProduct) {
+  const selectedProductLine = `Selected product: ${selectedProduct.name}`;
+  if (!messageField.value.includes(selectedProductLine)) {
+    const separator = messageField.value ? "\n\n" : "";
+    automaticProductLineStart = messageField.value.length + separator.length;
+    messageField.value += `${separator}${selectedProductLine}`;
+    automaticProductLine = selectedProductLine;
+    automaticProductLineIntact = true;
+    previousMessageValue = messageField.value;
+  }
+}
+messageField.addEventListener("input", () => {
+  if (!automaticProductLineIntact) {
+    previousMessageValue = messageField.value;
+    return;
+  }
+
+  const currentMessageValue = messageField.value;
+  let commonPrefixLength = 0;
+  while (
+    commonPrefixLength < previousMessageValue.length &&
+    commonPrefixLength < currentMessageValue.length &&
+    previousMessageValue[commonPrefixLength] === currentMessageValue[commonPrefixLength]
+  ) {
+    commonPrefixLength += 1;
+  }
+
+  let commonSuffixLength = 0;
+  while (
+    commonSuffixLength < previousMessageValue.length - commonPrefixLength &&
+    commonSuffixLength < currentMessageValue.length - commonPrefixLength &&
+    previousMessageValue[previousMessageValue.length - 1 - commonSuffixLength] ===
+      currentMessageValue[currentMessageValue.length - 1 - commonSuffixLength]
+  ) {
+    commonSuffixLength += 1;
+  }
+
+  const removedLength =
+    previousMessageValue.length - commonPrefixLength - commonSuffixLength;
+  const insertedLength =
+    currentMessageValue.length - commonPrefixLength - commonSuffixLength;
+  const automaticProductLineEnd =
+    automaticProductLineStart + automaticProductLine.length;
+
+  if (commonPrefixLength + removedLength <= automaticProductLineStart) {
+    automaticProductLineStart += insertedLength - removedLength;
+  } else if (commonPrefixLength < automaticProductLineEnd) {
+    automaticProductLineIntact = false;
+  }
+
+  const lineStart = automaticProductLineStart;
+  const lineEnd = lineStart + automaticProductLine.length;
+  if (
+    currentMessageValue.slice(lineStart, lineEnd) !== automaticProductLine ||
+    (lineStart > 0 && currentMessageValue[lineStart - 1] !== "\n") ||
+    (lineEnd < currentMessageValue.length && currentMessageValue[lineEnd] !== "\n")
+  ) {
+    automaticProductLineIntact = false;
+  }
+
+  previousMessageValue = currentMessageValue;
+});
+productSelect.addEventListener("change", () => {
+  if (!automaticProductLine || productSelect.value === requestedCategory) {
+    return;
+  }
+
+  if (automaticProductLineIntact) {
+    const lineStart = automaticProductLineStart;
+    const lineEnd = lineStart + automaticProductLine.length;
+    const precedingNewlines =
+      messageField.value.slice(Math.max(0, lineStart - 2), lineStart) === "\n\n"
+        ? 2
+        : lineStart > 0
+          ? 1
+          : 0;
+    const followingNewlines =
+      lineStart === 0 && messageField.value.slice(lineEnd, lineEnd + 2) === "\n\n"
+        ? 2
+        : lineStart === 0 && messageField.value[lineEnd] === "\n"
+          ? 1
+          : 0;
+
+    messageField.value =
+      messageField.value.slice(0, lineStart - precedingNewlines) +
+      messageField.value.slice(lineEnd + followingNewlines);
+  }
+  automaticProductLine = "";
+  automaticProductLineIntact = false;
+});
 const inquiryFields = [...inquiryForm.querySelectorAll("input:not([name='website']), select, textarea")];
 const inquiryFieldLabels = {
   company: "company name",

@@ -17,8 +17,10 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/category.js" defer></script>
+    <script src="/data/products.js" defer></script>
+    <script src="/product-pages.js" defer></script>
   </head>
-  <body>
+  <body data-category="Perfumes">
     <header class="site-header">
       <a class="brand" href="/#home" aria-label="Meridian World home">
         <span class="brand-mark" aria-hidden="true">M</span>
@@ -59,35 +61,14 @@
               <h1>Perfumes</h1>
             </div>
             <p>
-              Explore fragrance formats as a starting point for a business conversation. Specific
-              products and availability are confirmed through inquiry.
+              Explore illustrative fragrance formats as a starting point for a business
+              conversation. Example content does not imply product details or availability.
             </p>
           </div>
           <p class="category-example-note">
             Example product content only. No specific brand, formulation, origin, or availability is implied.
           </p>
-          <div class="product-grid category-grid">
-            <article class="product-card">
-              <div class="product-image-wrap">
-                <img
-                  class="product-image"
-                  src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
-                  alt="Unbranded amber fragrance bottle in warm natural light"
-                  loading="lazy"
-                />
-                <span class="product-badge">EXAMPLE PRODUCT</span>
-              </div>
-              <div class="product-detail">
-                <div>
-                  <h3>Fragrance format example</h3>
-                  <p>An illustrative perfume product format. Brand, formulation, packaging, and availability are not specified.</p>
-                </div>
-                <a class="product-inquiry-link category-inquiry-link" href="/?product=Perfumes#inquiry">
-                  Ask about Perfumes <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          </div>
+          <div class="product-grid category-grid" id="category-product-grid" aria-live="polite"></div>
           <div class="products-footer">
             <span>ILLUSTRATIVE EXAMPLE — DETAILS SUBJECT TO INQUIRY</span>
             <a class="light-link" href="/#products">Back to all products <span aria-hidden="true">↗</span></a>
