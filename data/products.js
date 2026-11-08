@@ -23,4 +23,15 @@ window.meridianProducts = [
       "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Illustrative coffee served in a ceramic cup",
   },
+  {
+    id: "coconut-oil",
+    category: "Natural Oils",
+    categoryUrl: "/products/natural-oils/",
+    detailUrl: "/products/natural-oils/coconut-oil/",
+    name: "Coconut Oil",
+    description:
+      "An illustrative coconut oil product format. Brand, origin, processing, grade, packaging, certifications, and availability are not specified.",
+    image: "/assets/coconut-oil-example.png",
+    imageAlt: "Illustrative Coconut Oil example product image",
+  },
 ];

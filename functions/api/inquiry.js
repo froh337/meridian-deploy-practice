@@ -6,7 +6,7 @@ const MAX_LENGTHS = {
   country: 100,
   message: 4000,
 };
-const ALLOWED_PRODUCTS = new Set(["Perfumes", "Coffee", "Other"]);
+const ALLOWED_PRODUCTS = new Set(["Perfumes", "Coffee", "Natural Oils", "Other"]);
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const FROM_ADDRESS = "MERIDIAN WORLD <inquiry@send.meridian-world.net>";
 
