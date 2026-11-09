@@ -1,8 +1,17 @@
 const products = window.meridianProducts;
 
 const productGrid = document.querySelector("#product-grid");
+const seenCategories = new Set();
+const homepageProducts = products.filter((product) => {
+  if (seenCategories.has(product.category)) {
+    return false;
+  }
 
-for (const product of products) {
+  seenCategories.add(product.category);
+  return true;
+});
+
+for (const product of homepageProducts) {
   const card = document.createElement("article");
   card.className = "product-card";
 
@@ -139,18 +148,35 @@ const selectedProduct = products.find(
   (product) =>
     product.id === requestedProductId && product.category === requestedCategory,
 );
+const requestedGroupId =
+  inquiryParameters.get("group") ?? inquiryParameters.get("coffeeGroup");
+const selectedProductGroup = window.meridianProductGroups?.find(
+  (group) =>
+    group.id === requestedGroupId &&
+    group.category === requestedCategory &&
+    group.visible !== false,
+);
 const messageField = inquiryForm.elements.namedItem("message");
 let automaticProductLine = "";
 let automaticProductLineStart = -1;
 let automaticProductLineIntact = false;
 let previousMessageValue = messageField.value;
-if (selectedProduct) {
-  const selectedProductLine = `Selected product: ${selectedProduct.name}`;
-  if (!messageField.value.includes(selectedProductLine)) {
+if (selectedProduct || selectedProductGroup) {
+  const selectedInquiryLines = [];
+  if (selectedProduct) {
+    selectedInquiryLines.push(`Selected product: ${selectedProduct.name}`);
+  }
+  if (selectedProductGroup) {
+    selectedInquiryLines.push(
+      `${selectedProductGroup.category} group of interest: ${selectedProductGroup.name}`,
+    );
+  }
+  const selectedInquiryLine = selectedInquiryLines.join("\n");
+  if (!messageField.value.includes(selectedInquiryLine)) {
     const separator = messageField.value ? "\n\n" : "";
     automaticProductLineStart = messageField.value.length + separator.length;
-    messageField.value += `${separator}${selectedProductLine}`;
-    automaticProductLine = selectedProductLine;
+    messageField.value += `${separator}${selectedInquiryLine}`;
+    automaticProductLine = selectedInquiryLine;
     automaticProductLineIntact = true;
     previousMessageValue = messageField.value;
   }

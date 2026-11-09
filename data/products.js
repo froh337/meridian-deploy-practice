@@ -24,6 +24,17 @@ window.meridianProducts = [
     imageAlt: "Illustrative coffee served in a ceramic cup",
   },
   {
+    id: "sumatra-mandheling-coffee",
+    category: "Coffee",
+    categoryUrl: "/products/coffee/",
+    detailUrl: "/products/coffee/sumatra-mandheling-coffee/",
+    name: "Sumatra Mandheling Coffee",
+    description:
+      "An illustrative Indonesian Sumatra Mandheling coffee example. Suppliers, certifications, prices, availability, and specifications are not specified.",
+    image: "/assets/sumatra-mandheling-coffee-placeholder.svg",
+    imageAlt: "Temporary illustrative placeholder for Sumatra Mandheling Coffee",
+  },
+  {
     id: "coconut-oil",
     category: "Natural Oils",
     categoryUrl: "/products/natural-oils/",
@@ -33,5 +44,41 @@ window.meridianProducts = [
       "An illustrative coconut oil product format. Brand, origin, processing, grade, packaging, certifications, and availability are not specified.",
     image: "/assets/coconut-oil-example.png",
     imageAlt: "Illustrative Coconut Oil example product image",
+  },
+];
+
+window.meridianProductGroups = [
+  {
+    id: "sumatra-mandheling-coffee",
+    category: "Coffee",
+    name: "Sumatra Mandheling",
+    detailUrl: "/products/coffee/group/?group=sumatra-mandheling-coffee",
+    detailDescription:
+      "Sumatra Mandheling is known for its full body, low acidity, and earthy flavor profile. It often features notes of dark chocolate, herbs, and warm spices.",
+    image: "/assets/sumatra-mandheling-coffee.png",
+    imageAlt: "Illustrative Sumatra Mandheling group",
+    visible: true,
+  },
+  {
+    id: "toraja-coffee",
+    category: "Coffee",
+    name: "Toraja",
+    detailUrl: "/products/coffee/group/?group=toraja-coffee",
+    detailDescription:
+      "Originating from the highlands of Sulawesi, Toraja coffee is appreciated for its complex aroma and balanced body. Depending on processing and roasting, it may offer notes of chocolate, nuts, spices, and subtle fruitiness.",
+    image: "/assets/toraja-coffee.png",
+    imageAlt: "Illustrative Toraja group",
+    visible: true,
+  },
+  {
+    id: "gayo-arabica-coffee",
+    category: "Coffee",
+    name: "Gayo Arabica",
+    detailUrl: "/products/coffee/group/?group=gayo-arabica-coffee",
+    detailDescription:
+      "Grown in the Gayo Highlands of Aceh, this Arabica coffee is generally known for its smooth body, pleasant aroma, and balanced acidity. Flavor notes may include floral, herbal, chocolate, and mild citrus characteristics.",
+    image: "/assets/gayo-arabica-coffee.png",
+    imageAlt: "Illustrative Gayo Arabica group",
+    visible: true,
   },
 ];

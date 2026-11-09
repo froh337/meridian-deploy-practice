@@ -127,6 +127,7 @@ h1 span, h2 em { color: var(--orange); font-family: var(--serif); font-weight: 4
 .category-inquiry-link { color: #e99976; }
 .category-inquiry-link:hover { color: #fff; }
 .product-page-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.product-group-products-grid { grid-column: 1 / -1; }
 .product-page-layout > .product-image-wrap { height: min(52vw, 430px); }
 .product-page-copy { padding-top: 8px; }
 .product-page-title { margin: 0 0 17px; font-size: clamp(32px, 3.5vw, 46px); font-weight: 500; line-height: 1.15; }

@@ -9,7 +9,7 @@ function createArrow() {
   return arrow;
 }
 
-function createProductImage(product) {
+function createProductImage(product, badgeText = "EXAMPLE PRODUCT") {
   const imageWrap = document.createElement("div");
   imageWrap.className = "product-image-wrap";
 
@@ -21,13 +21,13 @@ function createProductImage(product) {
 
   const badge = document.createElement("span");
   badge.className = "product-badge";
-  badge.textContent = "EXAMPLE PRODUCT";
+  badge.textContent = badgeText;
 
   imageWrap.append(image, badge);
   return imageWrap;
 }
 
-function createCategoryCard(product) {
+function createCategoryCard(product, group = null) {
   const card = document.createElement("article");
   card.className = "product-card";
   card.append(createProductImage(product));
@@ -49,13 +49,103 @@ function createCategoryCard(product) {
 
   const inquiryLink = document.createElement("a");
   inquiryLink.className = "product-inquiry-link category-inquiry-link";
-  inquiryLink.href = `/?product=${encodeURIComponent(product.category)}#inquiry`;
-  inquiryLink.textContent = `Ask about ${product.category}`;
+  const inquiryParameters = new URLSearchParams({ product: product.category });
+  if (group) {
+    inquiryParameters.set("item", product.id);
+    inquiryParameters.set("group", group.id);
+  }
+  inquiryLink.href = `/?${inquiryParameters.toString()}#inquiry`;
+  inquiryLink.textContent = group
+    ? `Ask about ${product.name}`
+    : `Ask about ${product.category}`;
   inquiryLink.append(" ", createArrow());
 
   detail.append(copy, inquiryLink);
   card.append(detail);
   return card;
+}
+
+function createProductGroupCard(group) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+
+  const imageWrap = document.createElement("div");
+  imageWrap.className = "product-image-wrap";
+  const image = document.createElement("img");
+  image.className = "product-image";
+  image.src = group.image;
+  image.alt = group.imageAlt;
+  image.loading = "lazy";
+  const badge = document.createElement("span");
+  badge.className = "product-badge";
+  badge.textContent = "ILLUSTRATIVE GROUP";
+  imageWrap.append(image, badge);
+  card.append(imageWrap);
+
+  const detail = document.createElement("div");
+  detail.className = "product-detail";
+  const copy = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = group.name;
+  const description = document.createElement("p");
+  description.textContent = group.detailDescription;
+  const productsLink = document.createElement("a");
+  productsLink.className = "product-category-link";
+  productsLink.href = group.detailUrl;
+  productsLink.setAttribute("aria-label", `View products in ${group.name}`);
+  productsLink.textContent = "View Products";
+  productsLink.append(" ", createArrow());
+  copy.append(title, description, productsLink);
+  detail.append(copy);
+  card.append(detail);
+  return card;
+}
+
+function createProductGroupDetail(group) {
+  const layout = document.createElement("div");
+  layout.className = "product-page-layout";
+  layout.append(createProductImage(group, "ILLUSTRATIVE GROUP"));
+
+  const copy = document.createElement("div");
+  copy.className = "product-page-copy";
+  const title = document.createElement("h1");
+  title.className = "product-page-title";
+  title.textContent = group.name;
+  copy.append(title);
+  const illustrativeNote = document.createElement("p");
+  illustrativeNote.className = "category-example-note";
+  illustrativeNote.textContent =
+    "General illustrative coffee information only; this is not a confirmed Meridian World product or specification.";
+  copy.append(illustrativeNote);
+  layout.append(copy);
+
+  const groupProducts = productData.filter(
+    (product) => product.category === group.category && product.groupId === group.id,
+  );
+  if (groupProducts.length) {
+    const productGrid = document.createElement("div");
+    productGrid.className = "product-grid category-grid product-group-products-grid";
+    productGrid.append(...groupProducts.map((product) => createCategoryCard(product, group)));
+    layout.append(productGrid);
+  } else {
+    const message = document.createElement("p");
+    message.className = "product-page-description";
+    message.textContent = "Products coming soon.";
+    copy.append(message);
+  }
+
+  const parameters = new URLSearchParams({
+    product: group.category,
+    group: group.id,
+  });
+  const inquiryLink = document.createElement("a");
+  inquiryLink.className = "button button-accent product-group-inquiry";
+  inquiryLink.href = `/?${parameters.toString()}#inquiry`;
+  inquiryLink.textContent = `Ask about ${group.name}`;
+  inquiryLink.append(" ", createArrow());
+
+  copy.append(inquiryLink);
+  return layout;
 }
 
 function createSpecificationList(specifications) {
@@ -111,8 +201,35 @@ function createProductDetail(product) {
 
 if (categoryGrid) {
   const category = document.body.dataset.category;
-  const categoryProducts = productData.filter((product) => product.category === category);
-  categoryGrid.replaceChildren(...categoryProducts.map(createCategoryCard));
+  const visibleGroups = (window.meridianProductGroups ?? []).filter(
+    (group) => group.category === category && group.visible !== false,
+  );
+  if (visibleGroups.length) {
+    categoryGrid.replaceChildren(...visibleGroups.map(createProductGroupCard));
+  } else {
+    const categoryProducts = productData.filter(
+      (product) => product.category === category && !product.groupId,
+    );
+    categoryGrid.replaceChildren(...categoryProducts.map(createCategoryCard));
+  }
+}
+
+const productGroupDetail = document.querySelector("#product-group-detail");
+if (productGroupDetail) {
+  const groupId = new URLSearchParams(window.location.search).get("group");
+  const group = (window.meridianProductGroups ?? []).find(
+    (item) => item.id === groupId && item.visible !== false,
+  );
+
+  if (group) {
+    document.title = `${group.name} — Meridian World`;
+    document.querySelector("#product-group-breadcrumb").textContent = group.name;
+    productGroupDetail.append(createProductGroupDetail(group));
+  } else {
+    const message = document.createElement("p");
+    message.textContent = "This coffee group could not be found.";
+    productGroupDetail.append(message);
+  }
 }
 
 if (productDetail) {
