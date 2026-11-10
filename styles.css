@@ -190,10 +190,10 @@ h1 span, h2 em { color: var(--orange); font-family: var(--serif); font-weight: 4
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
 .inquiry-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 700; }
 .inquiry-form label > span { color: var(--orange); }
-.inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; border: 1px solid #dfe1da; border-radius: 1px; outline: 0; background: #fff; color: var(--ink); font-size: 16px; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
+.inquiry-form input, .inquiry-form select, .inquiry-form textarea { width: 100%; border: 1px solid #dfe1da; border-radius: 1px; outline: 0; background: #fff; color: var(--ink); font-size: 14px; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
 .inquiry-form input, .inquiry-form select { height: 46px; padding: 0 12px; }
 .inquiry-form textarea { resize: vertical; min-height: 93px; padding: 12px; line-height: 1.6; }
-.inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: #9da49e; }
+.inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: #9da49e; font-size: 14px; }
 .inquiry-form input:focus, .inquiry-form select:focus, .inquiry-form textarea:focus { border-color: #5d8174; box-shadow: 0 0 0 3px #31594d18; }
 #inquiry-form input[aria-invalid="true"], #inquiry-form select[aria-invalid="true"], #inquiry-form textarea[aria-invalid="true"] { border-color: #c77b66; }
 .field-error { color: #a34f3c; font-size: 12px; font-weight: 400; line-height: 1.4; }
@@ -344,10 +344,6 @@ h1 span, h2 em { color: var(--orange); font-family: var(--serif); font-weight: 4
   .footer-column a, .footer-column span { font-size: 11px; overflow-wrap: anywhere; }
   .back-top { top: 42px; }
   .footer-bottom { width: calc(100% - 40px); gap: 12px; flex-direction: column; font-size: 10px; }
-}
-
-@media (min-width: 681px) and (max-width: 900px) {
-  .inquiry-form input, .inquiry-form select, .inquiry-form textarea { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
