@@ -60,14 +60,7 @@ for (const product of homepageProducts) {
   productGrid.append(card);
 }
 
-const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
-
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  navigation.classList.toggle("open", !isExpanded);
-});
 
 navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -119,9 +112,6 @@ navigation.addEventListener("click", (event) => {
       });
     }
   }
-
-  menuToggle.setAttribute("aria-expanded", "false");
-  navigation.classList.remove("open");
 });
 
 const backToTop = document.querySelector(".back-top");

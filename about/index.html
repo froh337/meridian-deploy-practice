@@ -16,33 +16,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/header.js" defer></script>
     <script src="/footer.js" defer></script>
     <script src="/category.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/#home" aria-label="Meridian World home">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span class="brand-name">MERIDIAN<span>WORLD</span></span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-        <span class="sr-only">Toggle navigation</span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-        <a class="nav-link" href="/#home">Home</a>
-        <a class="nav-link active" href="/about/" aria-current="page">About Us</a>
-        <a class="nav-link" href="/#products">Products</a>
-        <a class="nav-link" href="/#approach">How We Work</a>
-        <a class="nav-link" href="/#partners">Business Partners</a>
-        <a class="nav-link" href="/#inquiry">Business Inquiry</a>
-        <a class="nav-link" href="/#footer-contact">Contact Us</a>
-        <a class="nav-cta" href="/#inquiry">Let’s talk <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+    <div data-site-header></div>
 
     <main>
       <section class="about-hero" id="who-we-are">
