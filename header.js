@@ -47,6 +47,15 @@
 
   const menuToggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#primary-navigation");
+  const mobileNavigation = window.matchMedia("(max-width: 680px)");
+
+  function closeMenu({ returnFocus = false } = {}) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("open");
+    if (returnFocus) {
+      menuToggle.focus();
+    }
+  }
 
   menuToggle.addEventListener("click", () => {
     const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -55,11 +64,59 @@
   });
 
   navigation.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) {
+    const link = event.target.closest("a");
+    if (!link) {
       return;
     }
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("open");
+    closeMenu();
+
+    if (!mobileNavigation.matches || !link.hash) {
+      return;
+    }
+
+    const destinationUrl = new URL(link.href, window.location.href);
+    if (
+      destinationUrl.origin !== window.location.origin ||
+      destinationUrl.pathname !== window.location.pathname ||
+      destinationUrl.search !== window.location.search
+    ) {
+      return;
+    }
+
+    const destination = document.getElementById(destinationUrl.hash.slice(1));
+    if (!destination) {
+      return;
+    }
+
+    if (!destination.hasAttribute("tabindex")) {
+      destination.setAttribute("tabindex", "-1");
+    }
+    window.requestAnimationFrame(() => {
+      destination.focus({ preventScroll: true });
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (mobileNavigation.matches && event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu({ returnFocus: true });
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      mobileNavigation.matches &&
+      menuToggle.getAttribute("aria-expanded") === "true" &&
+      !navigation.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  mobileNavigation.addEventListener("change", (event) => {
+    if (!event.matches) {
+      closeMenu();
+    }
   });
 })();
