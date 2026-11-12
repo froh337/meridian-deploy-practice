@@ -302,27 +302,43 @@ productGrid.addEventListener("click", (event) => {
   }
 });
 
+const formStatusMessages = {
+  400: "Please check your inquiry details and try again.",
+  403: "Your request was blocked by our security checks. Please try again later.",
+  404: "The inquiry service is currently unavailable. Please try again later.",
+  500: "We couldn't send your inquiry right now. Please try again later.",
+  502: "Email delivery is temporarily unavailable. Please try again later.",
+};
+
+function setFormFeedback(message, isError = false) {
+  formFeedback.textContent = message;
+  formFeedback.classList.add("visible");
+  formFeedback.classList.toggle("error", isError);
+}
+
 inquiryForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  const submitButton = inquiryForm.querySelector('button[type="submit"]');
+  if (submitButton.disabled) {
+    return;
+  }
+
   validationAttempted = true;
   const isValid = inquiryFields.map(validateInquiryField).every(Boolean);
 
   if (!isValid) {
-    formFeedback.textContent = "Please correct the highlighted fields.";
-    formFeedback.classList.add("visible", "error");
+    setFormFeedback("Please correct the highlighted fields.", true);
     inquiryForm.querySelector('[aria-invalid="true"]').focus();
     return;
   }
 
-  const submitButton = inquiryForm.querySelector('button[type="submit"]');
   const inquiry = Object.fromEntries(
     inquiryFields.map((field) => [field.name, field.value.trim()]),
   );
   submitButton.disabled = true;
   inquiryForm.setAttribute("aria-busy", "true");
-  formFeedback.textContent = "Sending your inquiry...";
-  formFeedback.classList.add("visible");
-  formFeedback.classList.remove("error");
+  setFormFeedback("Sending your inquiry...");
 
   try {
     const response = await fetch("/api/inquiry", {
@@ -333,26 +349,33 @@ inquiryForm.addEventListener("submit", async (event) => {
         website: inquiryForm.elements.namedItem("website").value,
       }),
     });
-    const result = await response.json().catch(() => null);
+
+    let result = null;
+    try {
+      result = await response.json();
+    } catch {
+      result = null;
+    }
 
     if (!response.ok || result?.success !== true) {
-      formFeedback.textContent =
-        response.status === 400
-          ? "Please check your inquiry details and try again."
-          : "We couldn't send your inquiry right now. Please try again later.";
-      formFeedback.classList.add("error");
+      const errorMessage =
+        formStatusMessages[response.status] ||
+        "We couldn't send your inquiry right now. Please try again later.";
+      setFormFeedback(errorMessage, true);
       return;
     }
 
-    formFeedback.textContent = "Your inquiry was sent successfully. We’ll be in touch soon.";
+    setFormFeedback("Your inquiry was sent successfully. We’ll be in touch soon.");
     inquiryForm.reset();
     validationAttempted = false;
     for (const field of inquiryFields) {
       field.setAttribute("aria-invalid", "false");
     }
   } catch {
-    formFeedback.textContent = "We couldn't send your inquiry right now. Please check your connection and try again.";
-    formFeedback.classList.add("error");
+    setFormFeedback(
+      "We couldn't send your inquiry right now. Please check your connection and try again.",
+      true,
+    );
   } finally {
     submitButton.disabled = false;
     inquiryForm.removeAttribute("aria-busy");
