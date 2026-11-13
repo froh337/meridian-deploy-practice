@@ -115,8 +115,12 @@ function createProductGroupDetail(group) {
   const illustrativeNote = document.createElement("p");
   illustrativeNote.className = "category-example-note";
   illustrativeNote.textContent =
-    "General illustrative coffee information only; this is not a confirmed Meridian World product or specification.";
+    "Illustrative group only; this is not a confirmed product or supplier offer, and availability is not implied.";
   copy.append(illustrativeNote);
+  const description = document.createElement("p");
+  description.className = "product-page-description";
+  description.textContent = group.detailDescription;
+  copy.append(description);
   layout.append(copy);
 
   const groupProducts = productData.filter(
@@ -145,6 +149,12 @@ function createProductGroupDetail(group) {
   inquiryLink.append(" ", createArrow());
 
   copy.append(inquiryLink);
+  const categoryLink = document.querySelector("#product-group-category-link");
+  const backLink = document.querySelector("#product-group-back-link");
+  categoryLink.href = `/products/${group.category.toLowerCase().replace(/\s+/g, "-")}/`;
+  categoryLink.textContent = group.category;
+  backLink.href = categoryLink.href;
+  backLink.firstChild.textContent = `Back to ${group.category} `;
   return layout;
 }
 
@@ -205,7 +215,14 @@ if (categoryGrid) {
     (group) => group.category === category && group.visible !== false,
   );
   if (visibleGroups.length) {
-    categoryGrid.replaceChildren(...visibleGroups.map(createProductGroupCard));
+    const cards = visibleGroups.map(createProductGroupCard);
+    if (document.body.dataset.showUngroupedProducts === "true") {
+      const categoryProducts = productData.filter(
+        (product) => product.category === category && !product.groupId,
+      );
+      cards.push(...categoryProducts.map(createCategoryCard));
+    }
+    categoryGrid.replaceChildren(...cards);
   } else {
     const categoryProducts = productData.filter(
       (product) => product.category === category && !product.groupId,
@@ -227,7 +244,7 @@ if (productGroupDetail) {
     productGroupDetail.append(createProductGroupDetail(group));
   } else {
     const message = document.createElement("p");
-    message.textContent = "This coffee group could not be found.";
+    message.textContent = "This illustrative group could not be found.";
     productGroupDetail.append(message);
   }
 }
