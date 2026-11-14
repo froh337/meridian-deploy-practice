@@ -77,7 +77,7 @@ navigation.addEventListener("click", (event) => {
     !event.altKey;
 
   if (
-    window.matchMedia("(max-width: 680px)").matches &&
+    window.matchMedia("(max-width: 840px)").matches &&
     link.hash &&
     isPlainClick
   ) {
@@ -95,7 +95,7 @@ navigation.addEventListener("click", (event) => {
       target.scrollIntoView({ behavior: "auto", block: "start" });
     }
   } else if (
-    window.matchMedia("(min-width: 681px)").matches &&
+    window.matchMedia("(min-width: 841px)").matches &&
     ["#about", "#products"].includes(link.hash) &&
     isPlainClick
   ) {

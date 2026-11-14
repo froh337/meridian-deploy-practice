@@ -14,8 +14,13 @@
   const aboutHref = isHomePage ? "#about" : isAboutPage ? "/about/" : "/#about";
   const navLink = (label, href, page) => {
     const active = page === activePage;
+    const destination = new URL(href, window.location.href);
+    const isCurrentPage =
+      active &&
+      destination.pathname === window.location.pathname &&
+      destination.search === window.location.search;
     return `<a class="nav-link${active ? " active" : ""}" href="${href}"${
-      active ? ' aria-current="page"' : ""
+      isCurrentPage ? ' aria-current="page"' : ""
     }>${label}</a>`;
   };
 
@@ -47,7 +52,7 @@
 
   const menuToggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#primary-navigation");
-  const mobileNavigation = window.matchMedia("(max-width: 680px)");
+  const mobileNavigation = window.matchMedia("(max-width: 840px)");
 
   function closeMenu({ returnFocus = false } = {}) {
     menuToggle.setAttribute("aria-expanded", "false");
