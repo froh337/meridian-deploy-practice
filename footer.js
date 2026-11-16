@@ -19,6 +19,7 @@ footerMount.outerHTML = `
         <a href="/about/">About Us</a>
         <a href="/#products">Products</a>
         <a href="/#inquiry">Business Inquiry</a>
+        <a href="/privacy/">Privacy Policy</a>
       </div>
       <div class="footer-column" id="footer-contact">
         <h3>Get in touch</h3>
