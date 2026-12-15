@@ -1,33 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://meridian-world.net/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/about/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/about/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/perfumes/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/privacy/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/coffee/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/perfumes/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/natural-oils/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/perfumes/fragrance-format-example/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/perfumes/fragrance-format-example/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/perfumes/group/?group=perfumes-fresh-citrus</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/coffee/coffee-format-example/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/perfumes/group/?group=perfumes-floral</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/coffee/sumatra-mandheling-coffee/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/perfumes/group/?group=perfumes-woody-amber</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/products/natural-oils/coconut-oil/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/</loc>
   </url>
   <url>
-    <loc>https://meridian-world.net/privacy/</loc>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/coffee-format-example/</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/sumatra-mandheling-coffee/</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/group/?group=sumatra-mandheling-coffee</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/group/?group=toraja-coffee</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/coffee/group/?group=gayo-arabica-coffee</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/natural-oils/</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/natural-oils/coconut-oil/</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/natural-oils/group/?group=natural-oils-coconut-oil</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/natural-oils/group/?group=natural-oils-essential-oils</loc>
+  </url>
+  <url>
+    <loc>https://meridian-deploy-practice.pages.dev/products/natural-oils/group/?group=natural-oils-carrier-oils</loc>
   </url>
 </urlset>
